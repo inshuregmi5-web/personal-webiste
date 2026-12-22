@@ -24,6 +24,7 @@ themeBtn.addEventListener("click", () => {
   }
 });
 
+<<<<<<< HEAD
 // ---------- Welcome popup: photo, then the opinion form, then the site ----------
 const intro = document.getElementById("intro");
 
@@ -38,11 +39,18 @@ if (intro) {
     dots.forEach((dot, i) => dot.classList.toggle("on", i === n));
   };
 
+=======
+// ---------- Welcome popup with photo ----------
+const intro = document.getElementById("intro");
+
+if (intro) {
+>>>>>>> 345602152b646e0d3c6b56f6423a248fe8e11fbb
   const closeIntro = () => {
     intro.hidden = true;
     document.body.style.overflow = "";
   };
 
+<<<<<<< HEAD
   // Each dismiss step moves on: photo -> form -> site
   const dismiss = () => {
     if (intro.hidden) return;
@@ -51,10 +59,13 @@ if (intro) {
   };
 
   showSlide(0);
+=======
+>>>>>>> 345602152b646e0d3c6b56f6423a248fe8e11fbb
   intro.hidden = false;
   document.body.style.overflow = "hidden";
   intro.querySelector(".intro-close").focus();
 
+<<<<<<< HEAD
   intro.querySelector(".intro-close").addEventListener("click", dismiss);
   intro.querySelector(".intro-enter").addEventListener("click", closeIntro);
   intro.addEventListener("click", (e) => {
@@ -62,6 +73,16 @@ if (intro) {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !intro.hidden) dismiss();
+=======
+  intro.querySelectorAll(".intro-close, .intro-enter").forEach((btn) =>
+    btn.addEventListener("click", closeIntro)
+  );
+  intro.addEventListener("click", (e) => {
+    if (e.target === intro) closeIntro();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !intro.hidden) closeIntro();
+>>>>>>> 345602152b646e0d3c6b56f6423a248fe8e11fbb
   });
 }
 
@@ -165,6 +186,7 @@ const observer = new IntersectionObserver(
 );
 
 revealTargets.forEach((el) => observer.observe(el));
+<<<<<<< HEAD
 
 // ---------- Scroll progress bar ----------
 const progressBar = document.querySelector(".scroll-progress");
@@ -190,3 +212,5 @@ if (photoCard && window.matchMedia("(hover: hover)").matches) {
     photoCard.style.transform = "";
   });
 }
+=======
+>>>>>>> 345602152b646e0d3c6b56f6423a248fe8e11fbb
