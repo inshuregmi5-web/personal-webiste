@@ -294,3 +294,66 @@ document.addEventListener('pointerdown', function (e) {
       { duration: 600, easing: 'ease-out' }).onfinish = (function (el) { return function () { el.remove(); }; })(d);
   }
 });
+
+// ---------- Schedule a call form (sent by email via Web3Forms) ----------
+(function () {
+  const callForm = document.getElementById("call-form");
+  if (!callForm) return;
+  const date = callForm.querySelector('input[type="date"]');
+  const now = new Date();
+  date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  callForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = callForm.querySelector(".form-note");
+    const button = callForm.querySelector('button[type="submit"]');
+    button.disabled = true;
+    status.textContent = "Sending...";
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(callForm))),
+      });
+      const result = await res.json();
+      if (!result.success) throw new Error("Send failed");
+      // WhatsApp alert: the email is already sent, so a failure here is ignored
+      fetch("/api/notify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(callForm))),
+      }).catch(() => {});
+      callForm.reset();
+      status.textContent = "Thank you. Your call request has been sent.";
+    } catch (err) {
+      status.textContent = "Your request could not be sent. Please try again.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+
+// ---------- WhatsApp by username (no phone number shown) ----------
+(function () {
+  const button = document.querySelector(".wa-button");
+  const popup = document.getElementById("wa-popup");
+  const setOpen = (open) => {
+    popup.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+  };
+  button.addEventListener("click", () => setOpen(popup.hidden));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+
+  document.querySelectorAll(".wa-form").forEach((f) => {
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(f);
+      const text = `${data.get("message")}\nI would like a call in the: ${data.get("time")}`;
+      // Copy first, in case WhatsApp does not fill the message in from the link
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      window.open("https://wa.me/inshuregmi?text=" + encodeURIComponent(text), "_blank", "noopener");
+      f.querySelector(".form-note").textContent =
+        "Press send in WhatsApp. If no chat opens, search @inshuregmi and paste your message.";
+    });
+  });
+})();
