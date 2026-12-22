@@ -190,7 +190,6 @@ if (photoCard && window.matchMedia("(hover: hover)").matches) {
     photoCard.style.transform = "";
   });
 }
-<<<<<<< HEAD
 
 // Falling snow
 (function () {
@@ -295,5 +294,3 @@ document.addEventListener('pointerdown', function (e) {
       { duration: 600, easing: 'ease-out' }).onfinish = (function (el) { return function () { el.remove(); }; })(d);
   }
 });
-=======
->>>>>>> 6cfaf6f57627197927de0d079025d594fa68b033
