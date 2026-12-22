@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Inshu Regmi | BBA Student, Marketing Communication</title>
+  <meta name="description" content="Personal website of Inshu Regmi, BBA student at Imperial College, Baneshwor, specializing in marketing communication.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Georgia,serif' text-anchor='middle' fill='white'%3EI%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Set the theme before the page paints, so there is no flash of the wrong mode -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (!theme) {
+        theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Welcome popup: shows the photo every time the site opens -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
+    <div class="intro-card">
+      <button class="intro-close" type="button" aria-label="Continue">&times;</button>
+
+      <!-- Slide 1: welcome -->
+      <div class="intro-slide" data-slide="1">
+        <img src="photo.jpg" alt="Inshu Regmi" class="intro-photo">
+        <div class="intro-body">
+          <p class="eyebrow">Welcome</p>
+          <h2 id="intro-title">Hey, I'm <em>Inshu.</em></h2>
+          <p>BBA student at Imperial College, Baneshwor, specializing in marketing communication and finance.</p>
+        </div>
+      </div>
+
+      <!-- Slide 2: college project opinion form -->
+      <div class="intro-slide" data-slide="2" hidden>
+        <div class="intro-body">
+          <p class="eyebrow">My college project</p>
+          <h2>Share your <em>opinion.</em></h2>
+          <p>I am working on this project right now. Please take a few minutes to fill in my Google Form. Your views will help me a lot.</p>
+          <a href="https://forms.gle/v6EUDVd3Qb7MDVkG8" target="_blank" rel="noopener" class="intro-qr" aria-label="Scan the QR code or tap to open the opinion form">
+            <svg width="198" height="198" class="segno"><path transform="scale(6)" class="qrline" stroke="#0f1115" d="M2 2.5h7m3 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m6 0h3m4 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m4 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h3m1 0h2m2 0h1m1 0h1m-21 1h1m1 0h5m3 0h2m4 0h2m4 0h5m-27 1h1m2 0h2m3 0h2m1 0h4m3 0h1m1 0h1m1 0h3m3 0h1m-28 1h2m1 0h3m1 0h2m2 0h5m4 0h1m1 0h2m-25 1h3m5 0h3m2 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m-27 1h1m2 0h1m1 0h1m4 0h2m1 0h2m1 0h2m1 0h2m3 0h2m-24 1h1m1 0h1m2 0h1m3 0h1m2 0h2m2 0h1m1 0h4m3 0h1m-28 1h3m1 0h2m1 0h1m2 0h1m3 0h4m3 0h1m2 0h2m-27 1h1m1 0h1m4 0h1m1 0h3m2 0h1m4 0h4m1 0h1m2 0h1m-27 1h1m2 0h1m1 0h2m2 0h2m8 0h1m2 0h1m1 0h2m-27 1h3m2 0h1m1 0h2m1 0h2m1 0h2m1 0h1m2 0h6m1 0h1m1 0h1m-29 1h1m2 0h1m2 0h1m2 0h7m2 0h1m1 0h1m2 0h1m2 0h1m-27 1h1m1 0h1m5 0h2m2 0h2m2 0h1m2 0h2m1 0h2m3 0h1m-28 1h1m3 0h3m1 0h1m1 0h1m3 0h4m1 0h6m1 0h3m-21 1h2m1 0h1m3 0h2m1 0h1m1 0h1m3 0h5m-29 1h7m2 0h1m1 0h2m2 0h1m1 0h4m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h3m3 0h3m1 0h1m1 0h1m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h5m1 0h2m-28 1h1m1 0h3m1 0h1m1 0h4m1 0h4m2 0h1m5 0h4m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h3m1 0h1m1 0h7m-28 1h1m5 0h1m2 0h1m5 0h2m3 0h1m1 0h1m2 0h1m1 0h1m-28 1h7m1 0h2m2 0h1m1 0h1m4 0h1m1 0h1m1 0h2m1 0h1"/></svg>
+          </a>
+          <div class="intro-actions">
+            <a href="https://forms.gle/v6EUDVd3Qb7MDVkG8" target="_blank" rel="noopener" class="btn btn-dark intro-form">Fill the form</a>
+            <button class="btn btn-light intro-enter" type="button">Enter site</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-dots" aria-hidden="true"><span class="on"></span><span></span></div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a href="#top" class="logo">Inshu<span>.</span></a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#focus">Focus</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#feedback">Opinion</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hello">Hey, I'm <span class="name">Inshu</span></p>
+        <h1>BBA student specializing in <em>marketing communication</em> and finance.</h1>
+        <p class="lead">I am in my 5th semester at Imperial College, Baneshwor. I focus on how brands speak to their audience and how that builds trust.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-dark">Get in touch</a>
+          <a href="#about" class="btn btn-light">Learn more</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="photo-card">
+          <img src="photo.jpg" alt="Inshu Regmi" class="profile-photo">
+          <div class="stamp" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="stamp-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path>
+              </defs>
+              <text><textPath href="#stamp-circle" textLength="270">MARKETING · COMMUNICATION · FINANCE · INSHU REGMI ·</textPath></text>
+            </svg>
+            <span class="stamp-logo">I<span>.</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <p class="eyebrow">About</p>
+      <h2>Clear communication, <em>lasting trust.</em></h2>
+      <div class="about-grid">
+        <p>I am a BBA student at Imperial College, Baneshwor. My courses give me a solid foundation in management, business communication, and consumer behavior.</p>
+        <p>My main interest is marketing communication: how organizations present themselves, how they reach their audience, and how that connection builds trust over time.</p>
+      </div>
+
+      <div class="about-points">
+        <article class="about-point">
+          <span class="num">01</span>
+          <h3>Right now</h3>
+          <p>I am a student in my 5th semester, studying BBA and working on college projects in project management and research.</p>
+        </article>
+        <article class="about-point">
+          <span class="num">02</span>
+          <h3>What I am into</h3>
+          <p>Marketing, business, and finance. I like seeing how a good idea becomes a message people trust.</p>
+        </article>
+        <article class="about-point">
+          <span class="num">03</span>
+          <h3>Ideas I build</h3>
+          <p>I keep a list of ideas and test them through small, real projects, learning from each one before moving to the next.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="focus" class="section section-alt">
+      <p class="eyebrow">Focus</p>
+      <h2>Where I <em>focus.</em></h2>
+      <div class="focus-grid">
+        <article class="focus-card">
+          <span class="num">01</span>
+          <h3>Social media marketing</h3>
+          <p>Planning and managing social media content, from the first idea to the post, and checking what actually connects with people.</p>
+        </article>
+        <article class="focus-card">
+          <span class="num">02</span>
+          <h3>How brands approach people</h3>
+          <p>Studying how brands reach their audience, and how that approach shapes the way people see them over time.</p>
+        </article>
+        <article class="focus-card">
+          <span class="num">03</span>
+          <h3>Study projects and research</h3>
+          <p>Working on college projects and research right now, learning what audiences value and turning it into clear communication.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TODO: replace these placeholder projects with real ones -->
+    <section id="projects" class="section">
+      <p class="eyebrow">Projects</p>
+      <h2>Work in <em>progress.</em></h2>
+      <div class="project-grid">
+        <!-- Three current projects. Edit the wording to match your final work. -->
+        <article class="project-card">
+          <div class="project-top"><span class="num">01</span><span class="tag">Process</span></div>
+          <h3>Registering and using online services</h3>
+          <p>A step-by-step look at how to register for an online service and start using it, from sign-up to the first real task.</p>
+          <span class="project-status">In progress</span>
+        </article>
+        <article class="project-card">
+          <div class="project-top"><span class="num">02</span><span class="tag">Management</span></div>
+          <h3>Project management</h3>
+          <p>Planning tasks, timelines, and teamwork for a live project, and applying the methods I am learning in class.</p>
+          <span class="project-status">In progress</span>
+        </article>
+        <article class="project-card">
+          <div class="project-top"><span class="num">03</span><span class="tag">Research</span></div>
+          <h3>Destination weddings in Nepal</h3>
+          <p>Research on destination weddings in Nepal: what couples look for, and how a clear message can reach them.</p>
+          <span class="project-status">In progress</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Brand enquiries: emails go straight to the CEO through Web3Forms.
+         Replace YOUR_WEB3FORMS_ACCESS_KEY with the key from web3forms.com
+         (register with the CEO's email address so enquiries reach him). -->
+    <section id="brands" class="section section-alt">
+     <div class="brands-grid">
+      <div class="brands-main">
+      <p class="eyebrow">For brands</p>
+      <h2>Work with <em>Inshu Regmi,</em> CEO of Naina Group.</h2>
+      <p class="brand-intro">Want to work with me? Message me about anything you have in mind, from social media management to a brand campaign.</p>
+
+      <div class="brand-points">
+        <article class="brand-point">
+          <h3>Where I am now</h3>
+          <p>I have worked with brands, though not on a large scale yet. I am learning how a brand is pitched, how a proposal is shaped, and what a client expects to see before saying yes.</p>
+        </article>
+        <article class="brand-point">
+          <h3>How I start</h3>
+          <p>Every collaboration starts with a clear brief: who the audience is, what the brand wants people to feel, and what a fair exchange looks like for both sides before anything is agreed.</p>
+        </article>
+        <article class="brand-point">
+          <h3>How I look at ads</h3>
+          <p>We look at advertising through the audience first: the message, the channel, the tone, and whether it earns trust rather than just attention.</p>
+        </article>
+        <article class="brand-point">
+          <h3>What we can do</h3>
+          <p>Social media marketing, campaigns, endorsements, events, and content partnerships. If you have an idea, send it over and we can talk about whether it fits.</p>
+        </article>
+      </div>
+
+      <div class="brand-steps">
+        <div class="brand-step">
+          <span class="step-no">1</span>
+          <div><h3>Tell me your idea</h3><p>Send a message or fill in the form below with a short brief.</p></div>
+        </div>
+        <div class="brand-step">
+          <span class="step-no">2</span>
+          <div><h3>We check the fit</h3><p>I reply, and we see whether your brand and my work match.</p></div>
+        </div>
+        <div class="brand-step">
+          <span class="step-no">3</span>
+          <div><h3>We plan the next step</h3><p>Once it fits, we agree on scope, timing, and terms in writing.</p></div>
+        </div>
+      </div>
+
+      <div class="brand-contacts">
+        <a href="mailto:regmiinshu@gmail.com?subject=Brand%20collaboration%20enquiry" class="brand-mail-card primary">
+          <span class="label">Email me directly</span>
+          <strong>regmiinshu@gmail.com</strong>
+        </a>
+        <a href="mailto:nainagrouptech@gmail.com?subject=Brand%20collaboration%20enquiry" class="brand-mail-card">
+          <span class="label">Company email</span>
+          <strong>nainagrouptech@gmail.com</strong>
+        </a>
+      </div>
+
+      <p class="brand-form-intro">If you want to work with the CEO of Naina Group, Inshu Regmi, or want to approach me about something, please fill in the form below.</p>
+
+      <form class="contact-form" id="brand-form">
+        <input type="hidden" name="access_key" value="54d1a85d-a322-44a3-b275-e683b8989829">
+        <input type="hidden" name="subject" value="New brand enquiry for the CEO of Naina Group">
+        <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+
+        <div class="form-row">
+          <input type="text" name="brand_name" placeholder="Brand or company name" required>
+          <input type="text" name="contact_person" placeholder="Your name" autocomplete="name" required>
+        </div>
+        <div class="form-row">
+          <div class="phone-field">
+            <select name="country_code" aria-label="Country code">
+            <option value="+977" selected title="Nepal">🇳🇵 +977</option>
+            <option value="+91" title="India">🇮🇳 +91</option>
+            <option value="+880" title="Bangladesh">🇧🇩 +880</option>
+            <option value="+92" title="Pakistan">🇵🇰 +92</option>
+            <option value="+94" title="Sri Lanka">🇱🇰 +94</option>
+            <option value="+971" title="UAE">🇦🇪 +971</option>
+            <option value="+974" title="Qatar">🇶🇦 +974</option>
+            <option value="+966" title="Saudi Arabia">🇸🇦 +966</option>
+            <option value="+60" title="Malaysia">🇲🇾 +60</option>
+            <option value="+65" title="Singapore">🇸🇬 +65</option>
+            <option value="+81" title="Japan">🇯🇵 +81</option>
+            <option value="+86" title="China">🇨🇳 +86</option>
+            <option value="+61" title="Australia">🇦🇺 +61</option>
+            <option value="+44" title="United Kingdom">🇬🇧 +44</option>
+            <option value="+1" title="United States">🇺🇸 +1</option>
+            <option value="+1" title="Canada">🇨🇦 +1</option>
+            </select>
+            <input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" required>
+          </div>
+          <input type="email" name="email" placeholder="Email address" autocomplete="email" required>
+        </div>
+        <select name="topic" required>
+          <option value="">What is it about?</option>
+          <option>Social media management</option>
+          <option>Social media marketing</option>
+          <option>Brand endorsement</option>
+          <option>Brand ambassador partnership</option>
+          <option>Influencer campaign</option>
+          <option>Product or service launch</option>
+          <option>Insurance awareness campaign</option>
+          <option>Awareness campaign</option>
+          <option>Sponsorship</option>
+          <option>Events and speaking</option>
+          <option>Podcast or media interview</option>
+          <option>Content collaboration</option>
+          <option>Campaign collaboration</option>
+          <option>Corporate partnership</option>
+          <option value="Other">Other (type your own)</option>
+        </select>
+        <input type="text" name="topic_other" id="topic-other" placeholder="Type your topic" hidden>
+        <textarea name="message" rows="4" placeholder="Brief details about your proposal" required></textarea>
+        <button type="submit" class="btn btn-dark">Send enquiry</button>
+        <p class="form-note" id="brand-status" role="status" aria-live="polite"></p>
+      </form>
+      </div>
+
+      <div class="brands-visual" aria-hidden="true">
+        <svg class="orbit" viewBox="0 0 400 400">
+          <circle class="ring" cx="200" cy="200" r="150"></circle>
+          <circle class="ring" cx="200" cy="200" r="95"></circle>
+          <g class="spin">
+            <circle class="dot" cx="200" cy="50" r="9"></circle>
+            <circle class="dot" cx="350" cy="200" r="6"></circle>
+            <circle class="dot" cx="200" cy="350" r="9"></circle>
+            <circle class="dot" cx="50" cy="200" r="6"></circle>
+          </g>
+          <g class="spin-rev">
+            <circle class="dot" cx="200" cy="105" r="5"></circle>
+            <circle class="dot" cx="295" cy="200" r="7"></circle>
+            <circle class="dot" cx="200" cy="295" r="5"></circle>
+            <circle class="dot" cx="105" cy="200" r="7"></circle>
+          </g>
+          <circle class="core" cx="200" cy="200" r="48"></circle>
+        </svg>
+        <img class="brand-logo" src="naina-logo.png" alt="Naina Group logo">
+        <span class="chip c1">Social media</span>
+        <span class="chip c2">Endorsement</span>
+        <span class="chip c3">Campaigns</span>
+        <span class="chip c4">Events</span>
+      </div>
+     </div>
+    </section>
+
+    <section id="education" class="section section-alt">
+      <div class="edu-watermark" aria-hidden="true"><img src="imperial-logo.png" alt=""></div>
+      <p class="eyebrow">Education</p>
+      <h2>Academic <em>journey.</em></h2>
+      <div class="edu-card">
+        <div>
+          <span class="year">Present</span>
+          <h3>Bachelor of Business Administration (BBA)</h3>
+          <p class="institution">Imperial College, Baneshwor</p>
+        </div>
+        <p class="edu-note">Currently in 5th semester, specializing in marketing communication.</p>
+      </div>
+    </section>
+
+    <!-- Opinion survey: college project form, with a QR code for quick access -->
+    <section id="feedback" class="section section-alt">
+      <p class="eyebrow">Your opinion</p>
+      <h2>Share your <em>views.</em></h2>
+      <div class="opinion-box">
+        <div class="feedback-text">
+          <p>I am currently working on this as part of my college project in marketing communication. If you have a few minutes, please share your opinion in a short Google Form. Your views will help me with my work.</p>
+          <a href="https://forms.gle/v6EUDVd3Qb7MDVkG8" target="_blank" rel="noopener" class="btn btn-dark">Share your opinion</a>
+        </div>
+        <a href="https://forms.gle/v6EUDVd3Qb7MDVkG8" target="_blank" rel="noopener" class="qr-badge" aria-label="Scan or open the opinion form">
+          <span class="qr-kicker">Opinion form</span>
+          <span class="qr-code"><svg width="198" height="198" class="segno"><path transform="scale(6)" class="qrline" stroke="#0f1115" d="M2 2.5h7m3 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m6 0h3m4 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m4 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h3m1 0h2m2 0h1m1 0h1m-21 1h1m1 0h5m3 0h2m4 0h2m4 0h5m-27 1h1m2 0h2m3 0h2m1 0h4m3 0h1m1 0h1m1 0h3m3 0h1m-28 1h2m1 0h3m1 0h2m2 0h5m4 0h1m1 0h2m-25 1h3m5 0h3m2 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m-27 1h1m2 0h1m1 0h1m4 0h2m1 0h2m1 0h2m1 0h2m3 0h2m-24 1h1m1 0h1m2 0h1m3 0h1m2 0h2m2 0h1m1 0h4m3 0h1m-28 1h3m1 0h2m1 0h1m2 0h1m3 0h4m3 0h1m2 0h2m-27 1h1m1 0h1m4 0h1m1 0h3m2 0h1m4 0h4m1 0h1m2 0h1m-27 1h1m2 0h1m1 0h2m2 0h2m8 0h1m2 0h1m1 0h2m-27 1h3m2 0h1m1 0h2m1 0h2m1 0h2m1 0h1m2 0h6m1 0h1m1 0h1m-29 1h1m2 0h1m2 0h1m2 0h7m2 0h1m1 0h1m2 0h1m2 0h1m-27 1h1m1 0h1m5 0h2m2 0h2m2 0h1m2 0h2m1 0h2m3 0h1m-28 1h1m3 0h3m1 0h1m1 0h1m3 0h4m1 0h6m1 0h3m-21 1h2m1 0h1m3 0h2m1 0h1m1 0h1m3 0h5m-29 1h7m2 0h1m1 0h2m2 0h1m1 0h4m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h3m3 0h3m1 0h1m1 0h1m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h5m1 0h2m-28 1h1m1 0h3m1 0h1m1 0h4m1 0h4m2 0h1m5 0h4m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h3m1 0h1m1 0h7m-28 1h1m5 0h1m2 0h1m5 0h2m3 0h1m1 0h1m2 0h1m1 0h1m-28 1h7m1 0h2m2 0h1m1 0h1m4 0h1m1 0h1m1 0h2m1 0h1"/></svg></span>
+          <span class="qr-caption">Scan to share your opinion</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <p class="contact-statement">I am ensuring every message I write builds trust, while I am currently pursuing my BBA in marketing communication.</p>
+      <p class="eyebrow">Contact</p>
+      <h2>Let's <em>connect.</em></h2>
+      <p class="contact-text">Open to conversations about marketing, communication, and business, whether you are a student, a classmate, or a brand.</p>
+
+      <form class="contact-form" id="contact-form">
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
+          <input type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        </div>
+        <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+        <button type="submit" class="btn btn-dark">Send message</button>
+        <p class="form-note">This opens your email app with your message ready to send.</p>
+      </form>
+
+      <div class="contact-actions">
+        <a href="mailto:regmiinshu@gmail.com" class="btn btn-light"><img src="https://cdn.simpleicons.org/gmail" width="20" height="20" alt="" class="social-logo"> regmiinshu@gmail.com</a>
+        <a href="https://www.instagram.com/inshu.regmi/" target="_blank" rel="noopener" class="btn btn-light">
+          <img src="https://cdn.simpleicons.org/instagram" width="20" height="20" alt="" class="social-logo">
+          Instagram
+        </a>
+        <a href="https://www.facebook.com/share/1EEoUkxuEz/" target="_blank" rel="noopener" class="btn btn-light" id="facebook-link">
+          <img src="https://cdn.simpleicons.org/facebook" width="20" height="20" alt="" class="social-logo">
+          Facebook
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Inshu Regmi · <a href="terms.html">Terms, services &amp; copyright</a></p>
+  </footer>
+
+  <!-- Floating social links: visible while scrolling -->
+  <div class="float-social" aria-label="Social media links">
+    <a href="https://www.instagram.com/inshu.regmi/" target="_blank" rel="noopener" class="float-btn float-insta" aria-label="Instagram">
+      <img src="https://cdn.simpleicons.org/instagram/white" width="20" height="20" alt="" class="social-logo">
+    </a>
+    <a href="https://www.facebook.com/share/1EEoUkxuEz/" target="_blank" rel="noopener" class="float-btn float-fb" aria-label="Facebook">
+      <img src="https://cdn.simpleicons.org/facebook/white" width="20" height="20" alt="" class="social-logo">
+    </a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
