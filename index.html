@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inshu Regmi | Marketing Communication</title>
+  <meta name="description" content="Personal website of Inshu Regmi, BBA student at Imperial College, Baneshwor, focused on marketing communication.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="#top" class="logo">Inshu<span>.</span></a>
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#focus">Focus</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hello">Hey, I'm <span class="name">Inshu</span></p>
+        <h1>Marketing communication student <em>building trust</em> through clear messages.</h1>
+        <p class="lead">BBA student at Imperial College, Baneshwor, currently in my 5th semester and focused on how brands speak to their audience.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-dark">Get in touch</a>
+          <a href="#about" class="btn btn-light">Learn more</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="photo-card">
+          <img src="photo.jpg" alt="Inshu Regmi" class="profile-photo">
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <p class="eyebrow">About</p>
+      <h2>Clear communication, <em>lasting trust.</em></h2>
+      <div class="about-grid">
+        <p>I am studying Bachelor of Business Administration at Imperial College, Baneshwor. My studies give me a strong base in management, business communication, and consumer behavior.</p>
+        <p>My main interest is marketing communication: how organizations present themselves, how they reach their audience, and how that connection builds trust over time.</p>
+      </div>
+    </section>
+
+    <section id="focus" class="section section-alt">
+      <p class="eyebrow">Focus</p>
+      <h2>Where I <em>focus.</em></h2>
+      <div class="focus-grid">
+        <article class="focus-card">
+          <span class="num">01</span>
+          <h3>Message strategy</h3>
+          <p>Shaping clear, consistent messages that match what a brand stands for.</p>
+        </article>
+        <article class="focus-card">
+          <span class="num">02</span>
+          <h3>Brand communication</h3>
+          <p>Understanding how audiences read a brand and how content affects their trust.</p>
+        </article>
+        <article class="focus-card">
+          <span class="num">03</span>
+          <h3>Audience understanding</h3>
+          <p>Learning what people value in content, and turning that into useful communication.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <p class="eyebrow">Education</p>
+      <h2>Academic <em>journey.</em></h2>
+      <div class="edu-card">
+        <div>
+          <span class="year">Present</span>
+          <h3>Bachelor of Business Administration (BBA)</h3>
+          <p class="institution">Imperial College, Baneshwor</p>
+        </div>
+        <p class="edu-note">Currently in 5th semester, specializing in marketing communication.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's <em>connect.</em></h2>
+      <p class="contact-text">Open to conversations about marketing, communication, and business.</p>
+      <div class="contact-actions">
+        <a href="mailto:regmiinshu@gmail.com" class="btn btn-dark">regmiinshu@gmail.com</a>
+        <a href="https://www.instagram.com/inshu.regmi/" target="_blank" rel="noopener" class="btn btn-light">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle>
+          </svg>
+          Instagram
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Inshu Regmi</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
