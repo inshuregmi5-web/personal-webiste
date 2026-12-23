@@ -1545,3 +1545,17 @@ p { text-wrap: pretty; }
 #help .tile { border-top: 3px solid var(--accent); transition: transform .25s, box-shadow .25s, border-color .25s; }
 #help .tile:hover { border-color: var(--accent); }
 #help .tile[aria-pressed="true"] { background: var(--accent-soft); }
+
+/* ---------- Mobile fix: long country-code dropdowns must not widen the page ---------- */
+.phone-field select,
+.contact-form select,
+.contact-form input,
+.contact-form textarea { min-width: 0; max-width: 100%; }
+.phone-field { flex-wrap: nowrap; }
+.contact-form > *, .contact-form .form-row > * { min-width: 0; }
+.phone-field select { max-width: 9rem; }
+@media (max-width: 720px) {
+  .phone-field select { flex: 0 0 110px; width: 110px; max-width: 110px; font-size: 0.85rem; padding-right: 1.2rem; }
+  .contact-form { padding: 1.25rem; }
+}
+html, body { overflow-x: hidden; }
