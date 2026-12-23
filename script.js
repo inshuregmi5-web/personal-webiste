@@ -88,16 +88,26 @@ navLinks.querySelectorAll("a").forEach((link) => {
 const form = document.getElementById("contact-form");
 
 if (form) {
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const message = String(data.get("message") || "").trim();
-
-    const subject = encodeURIComponent(`Website message from ${name}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:regmiinshu@gmail.com?subject=${subject}&body=${body}`;
+    const status = form.querySelector(".form-note");
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    status.textContent = "Sending...";
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!(await res.json()).success) throw new Error("Send failed");
+      form.reset();
+      status.textContent = "Thank you. Your message has been sent.";
+    } catch (err) {
+      status.textContent = "Your message could not be sent. Please try again.";
+    } finally {
+      button.disabled = false;
+    }
   });
 }
 
@@ -177,124 +187,6 @@ if (progressBar) {
   updateProgress();
 }
 
-// ---------- Gentle 3D tilt on the profile photo (mouse only) ----------
-const photoCard = document.querySelector(".photo-card");
-if (photoCard && window.matchMedia("(hover: hover)").matches) {
-  photoCard.addEventListener("mousemove", (e) => {
-    const r = photoCard.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    photoCard.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-  });
-  photoCard.addEventListener("mouseleave", () => {
-    photoCard.style.transform = "";
-  });
-}
-
-// Falling snow
-(function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var c = document.createElement('canvas');
-  c.setAttribute('aria-hidden', 'true');
-  c.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999;mix-blend-mode:multiply';
-  document.body.appendChild(c);
-  var x = c.getContext('2d'), w, h;
-  function size() { w = c.width = c.clientWidth; h = c.height = c.clientHeight; }
-  size();
-  window.addEventListener('resize', size);
-  var flakes = [];
-  for (var i = 0; i < (w < 600 ? 90 : 220); i++) {
-    flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 1.5 + Math.random() * 2.5,
-                  v: 0.4 + Math.random() * 0.9, p: Math.random() * 6.28 });
-  }
-  var wind = 0, target = 0;
-  window.addEventListener('pointermove', function (e) {
-    target = (e.clientX / w - 0.5) * 14; // ठूलो संख्या = छिटो बग्ने
-  });
-  (function draw() {
-    x.clearRect(0, 0, w, h);
-    x.fillStyle = 'rgba(140, 180, 230, 0.55)'; // हिउँको रंग
-    c.style.mixBlendMode = document.documentElement.getAttribute('data-theme') === 'dark' ? 'screen' : 'multiply';
-    wind += (target - wind) * 0.04;
-    flakes.forEach(function (f) {
-      f.y += f.v;
-      f.p += 0.01;
-      f.x += Math.sin(f.p) * 0.4 + wind * (f.r / 4);
-      if (f.x > w + 5) f.x = -5;
-      if (f.x < -5) f.x = w + 5;
-      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
-      x.beginPath();
-      x.arc(f.x, f.y, f.r, 0, 6.28);
-      x.fill();
-    });
-    requestAnimationFrame(draw);
-  })();
-})();
-
-// Motion effects
-(function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
-  var all = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
-  var ease = 'cubic-bezier(.2,1.4,.4,1)';
-  var items = all('.hero-content > *, .section > .eyebrow, .section > h2, .about-grid > *, .focus-grid > *, .project-grid > *, #education article, #contact a');
-  var intro = document.getElementById('intro');
-
-  var io = new IntersectionObserver(function (entries) {
-    var n = 0;
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var el = e.target;
-      io.unobserve(el);
-      var a = el.animate(
-        [{ opacity: 0, translate: '0 50px', scale: '0.85' }, { opacity: 1, translate: '0 0', scale: '1' }],
-        { duration: 800, delay: n++ * 120, easing: ease, fill: 'backwards' });
-      el.style.opacity = '';
-    });
-  }, { threshold: 0.15 });
-
-  items.forEach(function (el) { el.style.opacity = '0'; });
-  (function start() {
-    // welcome popup बन्द भएपछि मात्र animation सुरु
-    if (intro && !intro.hidden && intro.offsetParent !== null) return setTimeout(start, 200);
-    if (intro && !intro.hidden && getComputedStyle(intro).display !== 'none') return setTimeout(start, 200);
-    items.forEach(function (el) { io.observe(el); });
-  })();
-
-  // माउस लैजाँदा कार्ड 3D मा ढल्कने
-  all('.focus-grid > *, .project-grid > *').forEach(function (card) {
-    card.addEventListener('pointermove', function (e) {
-      var r = card.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transition = 'transform .1s, box-shadow .3s';
-      card.style.transform = 'perspective(700px) rotateX(' + (-py * 10) + 'deg) rotateY(' + (px * 10) + 'deg) translateY(-8px)';
-      card.style.boxShadow = '0 24px 48px rgba(31,111,235,.22)';
-    });
-    card.addEventListener('pointerleave', function () { card.style.transform = card.style.boxShadow = ''; });
-  });
-
-  // बटन माउसतिर तानिने
-  all('.btn').forEach(function (b) {
-    b.addEventListener('pointermove', function (e) {
-      var r = b.getBoundingClientRect();
-      b.style.translate = (e.clientX - r.left - r.width / 2) * 0.25 + 'px ' + (e.clientY - r.top - r.height / 2) * 0.35 + 'px';
-    });
-    b.addEventListener('pointerleave', function () { b.style.translate = ''; });
-  });
-})();
-
-// क्लिक गर्दा रंगीन कण फुट्ने
-document.addEventListener('pointerdown', function (e) {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  for (var i = 0; i < 14; i++) {
-    var d = document.createElement('i'), a = i / 14 * 6.28;
-    d.style.cssText = 'position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9999;left:' +
-      e.clientX + 'px;top:' + e.clientY + 'px;background:hsl(' + i * 26 + ',85%,60%)';
-    document.body.appendChild(d);
-    d.animate([{ translate: '0 0', opacity: 1 }, { translate: Math.cos(a) * 70 + 'px ' + Math.sin(a) * 70 + 'px', opacity: 0 }],
-      { duration: 600, easing: 'ease-out' }).onfinish = (function (el) { return function () { el.remove(); }; })(d);
-  }
-});
-
 // ---------- Schedule a call form (sent by email via Web3Forms) ----------
 (function () {
   const callForm = document.getElementById("call-form");
@@ -356,4 +248,60 @@ document.addEventListener('pointerdown', function (e) {
         "Press send in WhatsApp. If no chat opens, search @inshuregmi and paste your message.";
     });
   });
+})();
+
+// ---------- "How can I help" picker ----------
+(function () {
+  const picks = document.querySelectorAll(".help-pick");
+  const ask = document.getElementById("help-ask");
+  let chosen = "";
+  picks.forEach((b) => b.addEventListener("click", () => {
+    chosen = b.dataset.help;
+    picks.forEach((p) => p.setAttribute("aria-pressed", String(p === b)));
+    document.getElementById("help-text").textContent = b.dataset.text;
+    ask.hidden = false;
+  }));
+  if (ask) ask.addEventListener("click", () => {
+    const box = document.querySelector('#contact-form textarea[name="message"]');
+    if (box && !box.value) box.value = "Hi Inshu, I would like help with: " + chosen + ". ";
+  });
+})();
+
+// ---------- Back to top button ----------
+(function () {
+  const top = document.querySelector(".to-top");
+  if (!top) return;
+  window.addEventListener("scroll", () => { top.hidden = window.scrollY < 600; }, { passive: true });
+})();
+
+// ---------- Highlight the current section in the menu ----------
+(function () {
+  const links = document.querySelectorAll('.nav-links a[href^="#"]');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.classList.toggle("current", a.hash === "#" + e.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("section[id]").forEach((s) => spy.observe(s));
+})();
+
+// ---------- Turning cards and help panel motion ----------
+document.querySelectorAll(".flip").forEach((c) => c.addEventListener("click", () => {
+  c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true"));
+}));
+document.querySelectorAll(".help-pick").forEach((b) => b.addEventListener("click", () => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.getElementById("help-text").animate(
+    [{ opacity: 0, transform: "perspective(600px) rotateX(-70deg)" }, { opacity: 1, transform: "none" }],
+    { duration: 450, easing: "ease-out" });
+}));
+
+// ---------- Reveal work steps one by one ----------
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.IntersectionObserver) return;
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.6 });
+  document.querySelectorAll(".steps li").forEach((li) => { li.classList.add("wait"); io.observe(li); });
 })();

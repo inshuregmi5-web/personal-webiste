@@ -66,6 +66,7 @@
     <nav class="nav-links">
       <a href="#about">About</a>
       <a href="#focus">Focus</a>
+      <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#education">Education</a>
       <a href="#feedback">Opinion</a>
@@ -94,12 +95,17 @@
     <section class="hero">
       <div class="hero-content">
         <p class="hello">Hey, I'm <span class="name">Inshu</span></p>
-        <h1>BBA student specializing in <em>marketing communication</em> and finance.</h1>
+        <h1>BBA student specializing in marketing communication and finance.</h1>
         <p class="lead">I am in my 5th semester at Imperial College, Baneshwor. I focus on how brands speak to their audience and how that builds trust.</p>
         <div class="hero-actions">
           <a href="#schedule" class="btn btn-dark">Schedule a call</a>
           <a href="#about" class="btn btn-light">Learn more</a>
         </div>
+        <nav class="quick-path" aria-label="Quick path">
+          <a href="#skills">What I help with <span aria-hidden="true">→</span></a>
+          <a href="#help">Pick a need <span aria-hidden="true">→</span></a>
+          <a href="#ideas">See ideas <span aria-hidden="true">→</span></a>
+        </nav>
       </div>
       <div class="hero-visual">
         <div class="photo-card">
@@ -118,26 +124,22 @@
     </section>
 
     <section id="about" class="section">
-      <p class="eyebrow">About</p>
-      <h2>Clear communication, <em>lasting trust.</em></h2>
+      <h2>Clear communication, lasting trust.</h2>
       <div class="about-grid">
         <p>I am a BBA student at Imperial College, Baneshwor. My courses give me a solid foundation in management, business communication, and consumer behavior.</p>
         <p>My main interest is marketing communication: how organizations present themselves, how they reach their audience, and how that connection builds trust over time.</p>
       </div>
 
-      <div class="about-points">
+      <div class="about-points flow">
         <article class="about-point">
-          <span class="num">01</span>
           <h3>Right now</h3>
           <p>I am a student in my 5th semester, studying BBA and working on college projects in project management and research.</p>
         </article>
         <article class="about-point">
-          <span class="num">02</span>
           <h3>What I am into</h3>
           <p>Marketing, business, and finance. I like seeing how a good idea becomes a message people trust.</p>
         </article>
         <article class="about-point">
-          <span class="num">03</span>
           <h3>Ideas I build</h3>
           <p>I keep a list of ideas and test them through small, real projects, learning from each one before moving to the next.</p>
         </article>
@@ -145,21 +147,17 @@
     </section>
 
     <section id="focus" class="section section-alt">
-      <p class="eyebrow">Focus</p>
-      <h2>Where I <em>focus.</em></h2>
-      <div class="focus-grid">
+      <h2>Where I focus.</h2>
+      <div class="focus-grid flow">
         <article class="focus-card">
-          <span class="num">01</span>
           <h3>Social media marketing</h3>
           <p>Planning and managing social media content, from the first idea to the post, and checking what actually connects with people.</p>
         </article>
         <article class="focus-card">
-          <span class="num">02</span>
           <h3>How brands approach people</h3>
           <p>Studying how brands reach their audience, and how that approach shapes the way people see them over time.</p>
         </article>
         <article class="focus-card">
-          <span class="num">03</span>
           <h3>Study projects and research</h3>
           <p>Working on college projects and research right now, learning what audiences value and turning it into clear communication.</p>
         </article>
@@ -167,25 +165,99 @@
     </section>
 
     <!-- TODO: replace these placeholder projects with real ones -->
+    <section id="skills" class="section">
+      <h2>What I can help with.</h2>
+      <div class="focus-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+        <article class="focus-card">
+          <span class="card-icon" aria-hidden="true">🎯</span>
+          <h3>Marketing planning</h3>
+          <p>Target audience, message, channels and calendar.</p>
+        </article>
+        <article class="focus-card">
+          <span class="card-icon" aria-hidden="true">💹</span>
+          <h3>Financial planning</h3>
+          <p>Budgets, cash flow basics and cost control.</p>
+        </article>
+        <article class="focus-card">
+          <span class="card-icon" aria-hidden="true">🛒</span>
+          <h3>Sales support</h3>
+          <p>Product information, follow-up messages and customer lists.</p>
+        </article>
+        <article class="focus-card">
+          <span class="card-icon" aria-hidden="true">🤖</span>
+          <h3>AI for business</h3>
+          <p>Faster drafts and research, checked by a person.</p>
+        </article>
+        <article class="focus-card">
+          <span class="card-icon" aria-hidden="true">🏢</span>
+          <h3>Business</h3>
+          <p>Business planning, market research, project coordination and clear reports.</p>
+        </article>
+        <article class="focus-card">
+          <span class="card-icon" aria-hidden="true">📣</span>
+          <h3>Marketing</h3>
+          <p>Understanding the audience, planning campaigns and building a brand message.</p>
+        </article>
+        <article class="focus-card">
+          <span class="card-icon" aria-hidden="true">📱</span>
+          <h3>Social media handling</h3>
+          <p>Content calendars, post ideas, captions, replying to messages and tracking what works.</p>
+        </article>
+        <article class="focus-card">
+          <span class="card-icon" aria-hidden="true">🧮</span>
+          <h3>Finance basics</h3>
+          <p>Budgeting a campaign and checking whether the spending is worth it.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="help" class="section section-alt">
+      <h2>How can I help you?</h2>
+      <p class="contact-text">Pick what you need.</p>
+      <div class="tile-grid">
+        <button type="button" class="help-pick tile" data-help="Budget tracking" data-text="Recording what was spent against what was planned." aria-pressed="false"><span aria-hidden="true">💰</span>Budget tracking</button>
+        <button type="button" class="help-pick tile" data-help="Return on spend" data-text="Checking what a campaign brought back for its cost." aria-pressed="false"><span aria-hidden="true">📈</span>Return on spend</button>
+        <button type="button" class="help-pick tile" data-help="Price and cost check" data-text="Simple cost, price and break-even calculations." aria-pressed="false"><span aria-hidden="true">🧾</span>Price and cost check</button>
+        <button type="button" class="help-pick tile" data-help="Business proposals" data-text="A clear proposal with goals, plan and budget." aria-pressed="false"><span aria-hidden="true">📑</span>Business proposals</button>
+        <button type="button" class="help-pick tile" data-help="Email campaigns" data-text="Subject lines, newsletters and follow-ups." aria-pressed="false"><span aria-hidden="true">📧</span>Email campaigns</button>
+        <button type="button" class="help-pick tile" data-help="Competitor study" data-text="Comparing how similar brands present themselves." aria-pressed="false"><span aria-hidden="true">🧭</span>Competitor study</button>
+        <button type="button" class="help-pick tile" data-help="Poster and post design" data-text="Simple, consistent visuals for your posts." aria-pressed="false"><span aria-hidden="true">🎨</span>Poster and post design</button>
+        <button type="button" class="help-pick tile" data-help="Spreadsheet setup" data-text="Easy sheets for sales, expenses and tasks." aria-pressed="false"><span aria-hidden="true">🗂️</span>Spreadsheet setup</button>
+        <button type="button" class="help-pick tile" data-help="Instagram handling" data-text="Content calendar, captions, reels ideas and replies." aria-pressed="false"><img src="https://cdn.simpleicons.org/instagram" width="28" height="28" alt="">Instagram handling</button>
+        <button type="button" class="help-pick tile" data-help="Facebook page" data-text="Page updates, event posts and message replies." aria-pressed="false"><img src="https://cdn.simpleicons.org/facebook" width="28" height="28" alt="">Facebook page</button>
+        <button type="button" class="help-pick tile" data-help="TikTok ideas" data-text="Short video hooks and simple scripts." aria-pressed="false"><img src="https://cdn.simpleicons.org/tiktok" width="28" height="28" alt="">TikTok ideas</button>
+        <button type="button" class="help-pick tile" data-help="YouTube planning" data-text="Titles, descriptions and a posting plan." aria-pressed="false"><img src="https://cdn.simpleicons.org/youtube" width="28" height="28" alt="">YouTube planning</button>
+        <button type="button" class="help-pick tile" data-help="WhatsApp business" data-text="Catalogue, quick replies and broadcast messages." aria-pressed="false"><img src="https://cdn.simpleicons.org/whatsapp" width="28" height="28" alt="">WhatsApp business</button>
+        <button type="button" class="help-pick tile" data-help="Reports and insights" data-text="What people viewed, what worked and what to try next." aria-pressed="false"><img src="https://cdn.simpleicons.org/googleanalytics" width="28" height="28" alt="">Reports and insights</button>
+        <button type="button" class="help-pick tile" data-help="AI-assisted content" data-text="Using AI tools for drafts and ideas, then checking and editing them myself." aria-pressed="false"><span aria-hidden="true">🤖</span>AI-assisted content</button>
+        <button type="button" class="help-pick tile" data-help="AI prompts for your team" data-text="Simple reusable prompts for captions, replies and summaries." aria-pressed="false"><span aria-hidden="true">✨</span>AI prompts for your team</button>
+        <button type="button" class="help-pick tile" data-help="Market research" data-text="Surveys, competitor checks and a short summary." aria-pressed="false"><span aria-hidden="true">🔍</span>Market research</button>
+        <button type="button" class="help-pick tile" data-help="Content writing" data-text="Website text, product descriptions and announcements." aria-pressed="false"><span aria-hidden="true">✍️</span>Content writing</button>
+        <button type="button" class="help-pick tile" data-help="Event promotion" data-text="A plan for before, during and after your event." aria-pressed="false"><span aria-hidden="true">🎉</span>Event promotion</button>
+        <button type="button" class="help-pick tile" data-help="Budget and planning" data-text="A campaign budget and timeline that are easy to follow." aria-pressed="false"><span aria-hidden="true">📊</span>Budget and planning</button>
+      </div>
+      <p class="contact-text" id="help-text" role="status"></p>
+      <a href="#contact" class="btn btn-dark" id="help-ask" hidden>Ask about this</a>
+    </section>
+
     <section id="projects" class="section">
-      <p class="eyebrow">Projects</p>
-      <h2>Work in <em>progress.</em></h2>
+      <h2>Work in progress.</h2>
       <div class="project-grid">
         <!-- Three current projects. Edit the wording to match your final work. -->
         <article class="project-card">
-          <div class="project-top"><span class="num">01</span><span class="tag">Process</span></div>
+          <div class="project-top"><span class="tag">Process</span></div>
           <h3>Registering and using online services</h3>
           <p>A step-by-step look at how to register for an online service and start using it, from sign-up to the first real task.</p>
           <span class="project-status">In progress</span>
         </article>
         <article class="project-card">
-          <div class="project-top"><span class="num">02</span><span class="tag">Management</span></div>
+          <div class="project-top"><span class="tag">Management</span></div>
           <h3>Project management</h3>
           <p>Planning tasks, timelines, and teamwork for a live project, and applying the methods I am learning in class.</p>
           <span class="project-status">In progress</span>
         </article>
         <article class="project-card">
-          <div class="project-top"><span class="num">03</span><span class="tag">Research</span></div>
+          <div class="project-top"><span class="tag">Research</span></div>
           <h3>Destination weddings in Nepal</h3>
           <p>Research on destination weddings in Nepal: what couples look for, and how a clear message can reach them.</p>
           <span class="project-status">In progress</span>
@@ -199,8 +271,7 @@
     <section id="brands" class="section section-alt">
      <div class="brands-grid">
       <div class="brands-main">
-      <p class="eyebrow">For brands</p>
-      <h2>Work with <em>Inshu Regmi,</em> CEO of Naina Group.</h2>
+      <h2>Work with Inshu Regmi, CEO of Naina Group.</h2>
       <p class="brand-intro">Want to work with me? Message me about anything you have in mind, from social media management to a brand campaign.</p>
 
       <div class="brand-points">
@@ -310,10 +381,25 @@
      </div>
     </section>
 
+    <section id="ideas" class="section">
+      <h2>Sample campaign ideas.</h2>
+      <p class="contact-text">These are practice ideas, not client work.</p>
+      <div class="flip-grid">
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face pic" style="--photo:url('ideas/clothing.jpg')"><span class="art" aria-hidden="true">👗</span><strong>A clothing shop: "Wear it your way"</strong><small>Tap to turn</small></span><span class="face back">One outfit styled three ways. Followers vote for their favourite.</span></span></button>
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face pic" style="--photo:url('ideas/college.jpg')"><span class="art" aria-hidden="true">🎓</span><strong>A college: "Day in my class"</strong><small>Tap to turn</small></span><span class="face back">Students share short clips of real classes, labs and events.</span></span></button>
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face pic" style="--photo:url('ideas/trekking.jpg')"><span class="art" aria-hidden="true">🏔️</span><strong>A trekking company: "Pack with us"</strong><small>Tap to turn</small></span><span class="face back">Short videos on what to carry for each season and route.</span></span></button>
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face pic" style="--photo:url('ideas/momo.jpg')"><span class="art" aria-hidden="true">🥟</span><strong>A momo shop: "Name the new flavour"</strong><small>Tap to turn</small></span><span class="face back">Followers suggest names, and the winner gets a free plate.</span></span></button>
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face pic" style="--photo:url('ideas/gym.jpg')"><span class="art" aria-hidden="true">🏋️</span><strong>A gym: "30 days, small steps"</strong><small>Tap to turn</small></span><span class="face back">Members share one habit a day. No before-and-after pressure.</span></span></button>
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face pic" style="--photo:url('ideas/handicraft.jpg')"><span class="art" aria-hidden="true">🧶</span><strong>A handicraft brand: "Who made this"</strong><small>Tap to turn</small></span><span class="face back">Meet the maker behind each product, with their permission.</span></span></button>
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face pic" style="--photo:url('ideas/cafe.jpg')"><span class="art" aria-hidden="true">☕</span><strong>A local cafe: "Your table, your story"</strong><small>Tap to turn</small></span><span class="face back">Customers share a photo and one line about their visit. The cafe reposts one each week.</span></span></button>
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face pic" style="--photo:url('ideas/wedding.jpg')"><span class="art" aria-hidden="true">💍</span><strong>A wedding planner: "One venue a week"</strong><small>Tap to turn</small></span><span class="face back">Short videos of destination wedding spots in Nepal, each with a season and a planning tip.</span></span></button>
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face pic" style="--photo:url('ideas/insurance.jpg')"><span class="art" aria-hidden="true">🛡️</span><strong>An insurance awareness drive</strong><small>Tap to turn</small></span><span class="face back">Simple question-and-answer posts in Nepali that explain one term at a time.</span></span></button>
+      </div>
+    </section>
+
     <section id="education" class="section section-alt">
       <div class="edu-watermark" aria-hidden="true"><img src="imperial-logo.png" alt=""></div>
-      <p class="eyebrow">Education</p>
-      <h2>Academic <em>journey.</em></h2>
+      <h2>Academic journey.</h2>
       <div class="edu-card">
         <div>
           <span class="year">Present</span>
@@ -326,8 +412,7 @@
 
     <!-- Opinion survey: college project form, with a QR code for quick access -->
     <section id="feedback" class="section section-alt">
-      <p class="eyebrow">Your opinion</p>
-      <h2>Share your <em>views.</em></h2>
+      <h2>Share your views.</h2>
       <div class="opinion-box">
         <div class="feedback-text">
           <p>I am currently working on this as part of my college project in marketing communication. If you have a few minutes, please share your opinion in a short Google Form. Your views will help me with my work.</p>
@@ -341,9 +426,36 @@
       </div>
     </section>
 
+    <section id="communication" class="section section-alt">
+      <h2>Communication I practise.</h2>
+      <div class="talk-grid">
+        <details class="talk" name="talk"><summary><img src="talk/brand.jpg" alt="" loading="lazy">Brand messages</summary><p>Saying what a brand stands for in a few clear words.</p></details>
+        <details class="talk" name="talk"><summary><img src="talk/speaking.jpg" alt="" loading="lazy">Public speaking</summary><p>Presenting ideas in class, meetings and events.</p></details>
+        <details class="talk" name="talk"><summary><img src="talk/writing.jpg" alt="" loading="lazy">Business writing</summary><p>Emails, proposals and reports that get to the point.</p></details>
+        <details class="talk" name="talk"><summary><img src="talk/listening.jpg" alt="" loading="lazy">Listening to customers</summary><p>Reading comments and feedback before answering.</p></details>
+        <details class="talk" name="talk"><summary><img src="talk/language.jpg" alt="" loading="lazy">Nepali and English</summary><p>Choosing the language your audience is comfortable with.</p></details>
+        <details class="talk" name="talk"><summary><img src="talk/visual.jpg" alt="" loading="lazy">Visual communication</summary><p>Pairing simple design with the right words.</p></details>
+      </div>
+    </section>
+
+    <section id="process" class="section">
+      <h2>How I work.</h2>
+      <ol class="steps">
+        <li><h3>Listen</h3><p>We talk about your goal, audience and budget.</p></li>
+        <li><h3>Research</h3><p>I study your audience and similar brands.</p></li>
+        <li><h3>Set goals</h3><p>We choose what success looks like.</p></li>
+        <li><h3>Budget</h3><p>I list the costs before anything starts.</p></li>
+        <li><h3>Plan</h3><p>Message, channels and dates go on one calendar.</p></li>
+        <li><h3>Create</h3><p>I draft posts and visuals, using AI where it helps.</p></li>
+        <li><h3>Review</h3><p>You approve everything before it goes out.</p></li>
+        <li><h3>Publish</h3><p>Posts go live on the agreed dates.</p></li>
+        <li><h3>Measure</h3><p>We compare results with the goals and cost.</p></li>
+        <li><h3>Improve</h3><p>What we learn shapes the next round.</p></li>
+      </ol>
+    </section>
+
     <section id="schedule" class="section">
-      <p class="eyebrow">Schedule a call</p>
-      <h2>Book a <em>call.</em></h2>
+      <h2>Book a call.</h2>
       <p class="contact-text">You are very welcome here. Tell me why you would like a call and when suits you, and I will call you.</p>
       <form class="contact-form" id="call-form">
         <input type="hidden" name="access_key" value="54d1a85d-a322-44a3-b275-e683b8989829">
@@ -380,7 +492,7 @@
     </section>
 
     <section id="whatsapp" class="section section-alt">
-      <h2>Message on <em>WhatsApp.</em></h2>
+      <h2>Message on WhatsApp.</h2>
       <p class="contact-text">Write your message and the time you would like a call, then send it in WhatsApp.</p>
       <form class="contact-form wa-form">
         <select name="time" aria-label="Preferred time" required>
@@ -397,18 +509,21 @@
 
     <section id="contact" class="section contact">
       <p class="contact-statement">I am ensuring every message I write builds trust, while I am currently pursuing my BBA in marketing communication.</p>
-      <p class="eyebrow">Contact</p>
-      <h2>Let's <em>connect.</em></h2>
+      <h2>Let's connect.</h2>
       <p class="contact-text">Open to conversations about marketing, communication, and business, whether you are a student, a classmate, or a brand.</p>
 
       <form class="contact-form" id="contact-form">
+        <input type="hidden" name="access_key" value="54d1a85d-a322-44a3-b275-e683b8989829">
+        <input type="hidden" name="subject" value="New inquiry from your website">
+        <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+        <fieldset class="chips"><legend>What is your message about?</legend><label><input type="radio" name="topic" value="Collaboration" checked><span><i aria-hidden="true">🤝</i>Collaboration</span></label><label><input type="radio" name="topic" value="Social media"><span><i aria-hidden="true">📱</i>Social media</span></label><label><input type="radio" name="topic" value="AI content"><span><i aria-hidden="true">🤖</i>AI content</span></label><label><input type="radio" name="topic" value="Marketing plan"><span><i aria-hidden="true">📣</i>Marketing plan</span></label><label><input type="radio" name="topic" value="Budget and finance"><span><i aria-hidden="true">💰</i>Budget and finance</span></label><label><input type="radio" name="topic" value="Design"><span><i aria-hidden="true">🎨</i>Design</span></label><label><input type="radio" name="topic" value="Content writing"><span><i aria-hidden="true">✍️</i>Content writing</span></label><label><input type="radio" name="topic" value="Market research"><span><i aria-hidden="true">🔍</i>Market research</span></label><label><input type="radio" name="topic" value="Event"><span><i aria-hidden="true">🎉</i>Event</span></label><label><input type="radio" name="topic" value="Product launch"><span><i aria-hidden="true">🚀</i>Product launch</span></label><label><input type="radio" name="topic" value="Proposal"><span><i aria-hidden="true">📑</i>Proposal</span></label><label><input type="radio" name="topic" value="Study project"><span><i aria-hidden="true">🎓</i>Study project</span></label><label><input type="radio" name="topic" value="Just saying hi"><span><i aria-hidden="true">👋</i>Just saying hi</span></label></fieldset>
         <div class="form-row">
           <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
           <input type="email" name="email" placeholder="Your email" autocomplete="email" required>
         </div>
         <textarea name="message" rows="5" placeholder="Your message" required></textarea>
         <button type="submit" class="btn btn-dark">Send message</button>
-        <p class="form-note">This opens your email app with your message ready to send.</p>
+        <p class="form-note" role="status" aria-live="polite"></p>
       </form>
 
       <div class="contact-actions">
@@ -457,5 +572,6 @@
   </div>
 
   <script src="script.js"></script>
+<a href="#" class="btn btn-dark to-top" hidden>Top</a>
 </body>
 </html>

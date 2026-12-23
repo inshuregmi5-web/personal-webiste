@@ -1381,3 +1381,167 @@ a { color: inherit; text-decoration: none; }
 [data-theme="dark"] .wa-popup { background: #171b22; color: #fff; }
 .wa-popup[hidden] { display: none; }
 .wa-popup .contact-form { margin-top: .8rem; }
+
+/* Help picker, ideas, back to top */
+.help-pick[aria-pressed="true"] { outline: 3px solid currentColor; }
+details summary { cursor: pointer; }
+.to-top { position: fixed; left: 1rem; bottom: 1rem; z-index: 50; }
+[hidden].btn { display: none; }
+
+/* Calmer, editorial finish */
+h1, h2 { letter-spacing: -0.015em; text-wrap: balance; }
+p { text-wrap: pretty; }
+:root { --radius: 12px; }
+.nav-links a.current { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Turning idea cards */
+.flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+.flip { font: inherit; color: var(--ink); background: none; border: 0; cursor: pointer; perspective: 1000px; }
+.flip-in { display: grid; min-height: 15rem; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.9,.3,1); }
+.face { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; gap: .75rem; padding: 1.5rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 30px var(--shadow);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face strong { font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; }
+.face small { color: var(--muted); }
+.back { transform: rotateY(180deg); border-color: var(--accent); }
+.flip[aria-pressed="true"] .flip-in { transform: rotateY(180deg); }
+@media (hover: hover) { .flip[aria-pressed="false"]:hover .flip-in { transform: rotateY(12deg); } }
+/* Rotating light around the chosen help button */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.help-pick[aria-pressed="true"] { outline: 0; border: 2px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--spin), var(--accent), var(--sky-1), var(--accent)) border-box;
+  animation: spin-light 2.5s linear infinite; }
+@keyframes spin-light { to { --spin: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .flip-in { transition: none; } .help-pick[aria-pressed="true"] { animation: none; } }
+
+/* Help tiles, lists, message card */
+.tile-grid, .soft-grid, .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; list-style: none; margin-block: 1.5rem; }
+.soft-grid, .steps { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.tile { display: grid; justify-items: center; gap: .6rem; padding: 1.4rem .8rem; font: inherit; font-weight: 600; color: var(--ink);
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; transition: transform .25s, box-shadow .25s; }
+.tile span { font-size: 1.7rem; line-height: 28px; }
+.tile:hover { transform: translateY(-4px); box-shadow: 0 14px 30px var(--shadow); }
+.soft-grid li, .steps li { padding: 1.4rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.steps { counter-reset: s; }
+.steps li::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; margin-bottom: .75rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+#contact-form { padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 20px; box-shadow: 0 24px 60px var(--shadow); }
+.chips { border: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.chips legend { margin-bottom: .6rem; font-weight: 600; }
+.chips input { position: absolute; opacity: 0; }
+.chips span { display: block; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 99px; cursor: pointer; transition: .2s; }
+.chips input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-ink); }
+.chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+#contact-form input:focus, #contact-form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+
+/* Step-by-step timeline */
+.steps { display: block; max-width: 40rem; margin-inline: auto; position: relative; }
+.steps::before { content: ""; position: absolute; left: 1.1rem; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--accent), var(--line)); }
+.steps li { position: relative; margin: 0 0 1rem 3.5rem; box-shadow: 0 10px 30px var(--shadow); transition: opacity .6s, transform .6s; }
+.steps li::before { position: absolute; left: -3.5rem; top: 1rem; margin: 0; background: var(--accent); color: var(--on-ink); }
+.steps li.wait { opacity: 0; transform: translateX(32px); }
+.steps li.wait.in { opacity: 1; transform: none; }
+/* Communication: editorial rows instead of boxes */
+.soft-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); column-gap: 3rem; row-gap: 0; }
+.soft-grid li { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 1.5rem 0; position: relative; }
+.soft-grid li::after { content: ""; position: absolute; top: -1px; left: 0; height: 2px; width: 0; background: var(--accent); transition: width .5s; }
+.soft-grid li:hover::after { width: 100%; }
+.soft-grid h3 { font-size: 1.5rem; }
+/* Richer turning cards */
+.face { background: linear-gradient(150deg, #0f1f3d, #1d3f73); color: #fff; border: 1px solid rgba(255,255,255,.14); }
+.face small { color: #c9dcff; }
+.back { background: var(--card); color: var(--ink); border-color: var(--accent); }
+
+/* Photo (when the file exists) behind each idea card */
+.face.pic { justify-content: flex-end; min-height: 18rem;
+  background: linear-gradient(transparent 30%, rgba(8,16,34,.9)), var(--photo) center / cover no-repeat, linear-gradient(150deg, #0f1f3d, #2a5599); }
+.art { font-size: 4rem; margin-bottom: auto; }
+
+/* Topic cards in the message form */
+.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .75rem; }
+.chips legend { grid-column: 1 / -1; font-size: 1.15rem; }
+.chips label { display: grid; }
+.chips span { display: grid; justify-items: center; align-content: center; gap: .4rem; padding: 1rem .5rem; text-align: center; border-radius: 16px; background: var(--bg-soft); }
+.chips i { font-style: normal; font-size: 1.6rem; }
+.chips span:hover { transform: translateY(-3px); box-shadow: 0 10px 24px var(--shadow); }
+.chips input:checked + span { background: linear-gradient(150deg, #0f1f3d, #2a5599); color: #fff; border-color: transparent; box-shadow: 0 12px 28px rgba(31,111,235,.3); }
+
+/* Wide cards so each photo shows fully, three across on desktop */
+.flip-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.flip-in, .face.pic { min-height: 0; }
+.flip-in { aspect-ratio: 3 / 2; }
+.face.pic .art { display: none; }
+.back { overflow: auto; }
+
+/* Communication cards: tap to open */
+.talk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.25rem; margin-block: 2rem; align-items: start; }
+.talk { border-radius: 20px; color: #fff; background: linear-gradient(150deg, #0f1f3d, #2a5599); box-shadow: 0 14px 34px var(--shadow); transition: transform .3s, box-shadow .3s; }
+.talk:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(31,111,235,.3); }
+.talk summary { list-style: none; display: grid; gap: 1.5rem; padding: 1.6rem; font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; }
+.talk summary::-webkit-details-marker { display: none; }
+.talk summary span { font-size: 2.2rem; }
+.talk summary::after { content: "Tap to read"; font: 500 .85rem "Inter", sans-serif; color: #c9dcff; }
+.talk[open] summary::after { content: "Tap to close"; }
+.talk p { padding: 0 1.6rem 1.6rem; color: #e6eeff; }
+.talk[open] p { animation: talk-in .4s ease-out; }
+@keyframes talk-in { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .talk, .talk[open] p { transition: none; animation: none; } }
+
+/* Communication cards with photos */
+.talk { overflow: hidden; }
+.talk summary { padding: 0 0 1.2rem; gap: .9rem; text-align: center; }
+.talk summary img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+/* How I work: boxes joined by arrows */
+.steps { display: grid; grid-template-columns: 1fr; gap: 2.5rem; max-width: 26rem; }
+.steps::before { display: none; }
+.steps li { margin: 0; text-align: center; border-top: 4px solid var(--accent); }
+.steps li::before { position: static; margin-bottom: .75rem; }
+.steps li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -2.2rem; translate: -50% 0; font-size: 1.6rem; color: var(--accent); }
+@media (min-width: 1000px) {
+  .steps { grid-template-columns: repeat(5, 1fr); max-width: none; }
+  .steps li:not(:nth-child(5n))::after { content: "→"; left: auto; right: -2rem; bottom: 45%; translate: none; }
+}
+
+
+/* ---------- v70: engaging, easy-to-scan sections ---------- */
+
+/* Quick path under the hero: pill links with moving arrows */
+.quick-path { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.75rem; }
+.quick-path a { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1.05rem; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--ink); text-decoration: none; font-size: .92rem; font-weight: 500; transition: border-color .2s, color .2s, transform .2s; }
+.quick-path a span { color: var(--accent); transition: transform .2s; }
+.quick-path a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.quick-path a:hover span { transform: translateX(4px); }
+
+/* Numbered cards connected by arrows (About and Focus) */
+.about-points.flow, .focus-grid.flow { counter-reset: flow; }
+.about-points.flow > .about-point, .focus-grid.flow > .focus-card { counter-increment: flow; position: relative; }
+.about-points.flow > .about-point::before, .focus-grid.flow > .focus-card::before {
+  content: "0" counter(flow); display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 1.1rem;
+  border-radius: 50%; background: var(--accent); color: var(--on-ink); font: 600 .95rem "Inter", sans-serif; }
+.about-points.flow > .about-point:not(:last-child)::after, .focus-grid.flow > .focus-card:not(:last-child)::after {
+  content: "→"; position: absolute; top: 50%; right: -.6rem; translate: 50% -50%; color: var(--accent); font-size: 1.3rem; font-weight: 600; line-height: 1; }
+.about-points.flow > .about-point:not(:last-child)::after, .focus-grid.flow > .focus-card:not(:last-child)::after { z-index: 1; }
+.focus-grid.flow > .focus-card h3 { margin-bottom: .6rem; }
+@media (max-width: 900px) {
+  .about-points.flow > .about-point:not(:last-child)::after, .focus-grid.flow > .focus-card:not(:last-child)::after {
+    content: "↓"; top: auto; bottom: -1.9rem; right: auto; left: 50%; translate: -50% 0; }
+}
+@media (min-width: 901px) {
+  .focus-grid.flow { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Skills: icon, accent bar and a calm hover on each card */
+.card-icon { display: block; font-size: 1.8rem; line-height: 1; margin-bottom: 1rem; }
+#skills .focus-grid .focus-card { position: relative; overflow: hidden; }
+#skills .focus-grid .focus-card::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: var(--accent); }
+#skills .focus-grid .focus-card h3 { font-size: 1.3rem; }
+
+/* Help: even 4-column grid on desktop, 2 on phones, with an accent top edge */
+#help .tile-grid { grid-template-columns: repeat(2, 1fr); gap: .9rem; }
+@media (min-width: 900px) {
+  #help .tile-grid { grid-template-columns: repeat(4, 1fr); }
+}
+#help .tile { border-top: 3px solid var(--accent); transition: transform .25s, box-shadow .25s, border-color .25s; }
+#help .tile:hover { border-color: var(--accent); }
+#help .tile[aria-pressed="true"] { background: var(--accent-soft); }
